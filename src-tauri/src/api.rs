@@ -9,25 +9,50 @@ use std::path::PathBuf;
 use tauri::{AppHandle, Emitter, Manager};
 use tauri_plugin_machine_uid::MachineUidExt;
 
+// Helper function to check if the app is running in development mode
+fn is_dev_mode() -> bool {
+    cfg!(debug_assertions)
+}
+
 fn get_app_endpoint() -> Result<String, String> {
+    // Check runtime environment variable first
     if let Ok(endpoint) = env::var("APP_ENDPOINT") {
         return Ok(endpoint);
     }
 
+    // Check compile-time environment variable
     match option_env!("APP_ENDPOINT") {
         Some(endpoint) => Ok(endpoint.to_string()),
-        None => Err("APP_ENDPOINT environment variable not set. Please ensure it's set during the build process.".to_string())
+        None => {
+            // Development mode fallback
+            if is_dev_mode() {
+                eprintln!("⚠️  DEV MODE: APP_ENDPOINT not set, using mock endpoint");
+                Ok("http://localhost:3000".to_string())
+            } else {
+                Err("APP_ENDPOINT environment variable not set. Please ensure it's set during the build process.".to_string())
+            }
+        }
     }
 }
 
 fn get_api_access_key() -> Result<String, String> {
+    // Check runtime environment variable first
     if let Ok(key) = env::var("API_ACCESS_KEY") {
         return Ok(key);
     }
 
+    // Check compile-time environment variable
     match option_env!("API_ACCESS_KEY") {
         Some(key) => Ok(key.to_string()),
-        None => Err("API_ACCESS_KEY environment variable not set. Please ensure it's set during the build process.".to_string())
+        None => {
+            // Development mode fallback
+            if is_dev_mode() {
+                eprintln!("⚠️  DEV MODE: API_ACCESS_KEY not set, using mock key");
+                Ok("dev_mock_key".to_string())
+            } else {
+                Err("API_ACCESS_KEY environment variable not set. Please ensure it's set during the build process.".to_string())
+            }
+        }
     }
 }
 
@@ -54,6 +79,16 @@ struct SecureStorage {
 pub async fn get_stored_credentials(
     app: &AppHandle,
 ) -> Result<(String, String, Option<Model>), String> {
+    // Check if we should skip license check for development
+    if should_skip_license_check() {
+        eprintln!("⚠️  DEV MODE: Skipping license check");
+        return Ok((
+            "dev_license_key".to_string(),
+            "dev_instance_id".to_string(),
+            None,
+        ));
+    }
+
     let storage_path = get_secure_storage_path(app)?;
 
     if !storage_path.exists() {
@@ -78,6 +113,13 @@ pub async fn get_stored_credentials(
         .and_then(|json_str| serde_json::from_str(&json_str).ok());
 
     Ok((license_key, instance_id, selected_model))
+}
+
+// Helper function to check if license check should be skipped
+fn should_skip_license_check() -> bool {
+    env::var("SKIP_LICENSE_CHECK").unwrap_or_default() == "true"
+        || option_env!("SKIP_LICENSE_CHECK").unwrap_or("false") == "true"
+        || is_dev_mode()
 }
 
 // Audio API Structs
@@ -298,7 +340,7 @@ async fn fetch_api_response_config(
     // Get environment variables
     let app_endpoint = get_app_endpoint()?;
     let api_access_key = get_api_access_key()?;
-    let machine_id: String = app.machine_uid().get_machine_uid().unwrap().id.unwrap();
+    let machine_id = crate::utils::get_machine_id(app)?;
 
     // Get stored credentials
     let (license_key, instance_id, _) = get_stored_credentials(app).await?;
@@ -1024,7 +1066,7 @@ pub async fn create_system_prompt(
     let app_endpoint = get_app_endpoint()?;
     let api_access_key = get_api_access_key()?;
     let (license_key, instance_id, _) = get_stored_credentials(&app).await?;
-    let machine_id: String = app.machine_uid().get_machine_uid().unwrap().id.unwrap();
+    let machine_id = crate::utils::get_machine_id(&app)?;
     let app_version: String = app.package_info().version.to_string();
     // Make HTTP request to models endpoint
     let client = reqwest::Client::new();

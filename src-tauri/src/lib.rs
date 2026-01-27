@@ -4,6 +4,7 @@ mod api;
 mod capture;
 mod db;
 mod invisibility;
+mod screen_share_detector;
 mod shortcuts;
 mod utils;
 mod vision;
@@ -137,10 +138,13 @@ speaker::get_input_devices,
             invisibility::get_hardware_info,
             invisibility::check_airllm_available,
             invisibility::start_airllm_server,
+            screen_share_detector::check_screen_share_status,
         ])
         .setup(|app| {
             // Setup main window positioning
             window::setup_main_window(app).expect("Failed to setup main window");
+            screen_share_detector::start_monitoring(app.handle().clone());
+
             #[cfg(target_os = "macos")]
             init(app.app_handle());
             let app_handle = app.handle();
