@@ -1,0 +1,18 @@
+{
+  "concepts": {
+    "scalability": ["Vertical Scaling", "Horizontal Scaling", "Load Balancing", "Database Sharding"],
+    "availability": ["Replication", "Failover", "Redundancy", "SLA"],
+    "consistency": ["CAP Theorem", "Eventual Consistency", "Strong Consistency", "ACID vs BASE"],
+    "storage": ["SQL", "NoSQL", "Blob Storage", "Cache (Redis/Memcached)", "CDN"]
+  },
+  "patterns": {
+    "Load Balancer": "Distributes incoming traffic across multiple servers.",
+    "Cache": "Stores frequently accessed data in memory for low latency.",
+    "Message Queue": "Decouples components for asynchronous processing.",
+    "Database Sharding": "Partitions data across multiple servers."
+  },
+  "examples": {
+    "Twitter": ["Fan-out on write", "Timeline generation", "Hybrid approach"],
+    "Uber": ["Geospatial index", "Quadtree", "WebSocket for tracking"]
+  }
+}

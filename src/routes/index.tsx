@@ -11,12 +11,15 @@ import {
   Screenshot,
   Chats,
   Responses,
+  InterviewModePage,
 } from "@/pages";
 import { DashboardLayout } from "@/layouts";
+import GlobalNavigationShortcuts from "@/components/GlobalNavigationShortcuts";
 
 export default function AppRoutes() {
   return (
     <Router>
+      <GlobalNavigationShortcuts />
       <Routes>
         <Route path="/" element={<App />} />
         <Route element={<DashboardLayout />}>
@@ -30,6 +33,7 @@ export default function AppRoutes() {
           <Route path="/audio" element={<Audio />} />
           <Route path="/responses" element={<Responses />} />
           <Route path="/dev-space" element={<DevSpace />} />
+          <Route path="/interview-mode" element={<InterviewModePage />} />
         </Route>
       </Routes>
     </Router>

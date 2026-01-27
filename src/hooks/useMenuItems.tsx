@@ -13,6 +13,7 @@ import {
   GlobeIcon,
   BugIcon,
   MessageSquareTextIcon,
+  BrainCircuitIcon,
 } from "lucide-react";
 import { invoke } from "@tauri-apps/api/core";
 import { useApp } from "@/contexts";
@@ -68,10 +69,15 @@ export const useMenuItems = () => {
       href: "/shortcuts",
     },
 
-    {
+{
       icon: Code,
       label: "Dev space",
       href: "/dev-space",
+    },
+    {
+      icon: BrainCircuitIcon,
+      label: "Interview Mode",
+      href: "/interview-mode",
     },
   ];
 
