@@ -1,0 +1,28 @@
+{
+  "patterns": [
+    {
+      "name": "DFS (Depth-First Search)",
+      "description": "Used for traversing trees or graphs. Can be recursive or iterative.",
+      "template": "void dfs(Node* root) { if (!root) return; dfs(root->left); dfs(root->right); }",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(h)",
+      "problems": [
+        "Maximum Depth of Binary Tree",
+        "Path Sum",
+        "Lowest Common Ancestor"
+      ]
+    },
+    {
+      "name": "BFS (Breadth-First Search)",
+      "description": "Used for level-order traversal or finding shortest path in unweighted graphs.",
+      "template": "queue<Node*> q; q.push(root); while (!q.empty()) { Node* curr = q.front(); q.pop(); ... }",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(w)",
+      "problems": [
+        "Binary Tree Level Order Traversal",
+        "Binary Tree Right Side View",
+        "Zigzag Level Order Traversal"
+      ]
+    }
+  ]
+}

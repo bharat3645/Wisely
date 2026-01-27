@@ -3,9 +3,14 @@ mod activate;
 mod api;
 mod capture;
 mod db;
+mod invisibility;
 mod shortcuts;
+mod utils;
+mod vision;
 mod window;
+mod whisper;
 use std::sync::{Arc, Mutex};
+
 use tauri::{AppHandle, Manager, WebviewWindow};
 use tauri_plugin_posthog::{init as posthog_init, PostHogConfig, PostHogOptions};
 use tokio::task::JoinHandle;
@@ -39,8 +44,9 @@ pub fn run() {
                 .add_migrations("sqlite:pluely.db", db::migrations())
                 .build(),
         )
-        .manage(AudioState::default())
+.manage(AudioState::default())
         .manage(CaptureState::default())
+        .manage(vision::ScreenShareState::default())
         .manage(shortcuts::WindowVisibility {
             is_hidden: Mutex::new(false),
         })
@@ -104,7 +110,9 @@ pub fn run() {
             api::create_system_prompt,
             api::check_license_status,
             api::get_activity,
+            whisper::transcribe_audio_local,
             speaker::start_system_audio_capture,
+
             speaker::stop_system_audio_capture,
             speaker::manual_stop_continuous,
             speaker::check_system_audio_access,
@@ -113,8 +121,22 @@ pub fn run() {
             speaker::update_vad_config,
             speaker::get_capture_status,
             speaker::get_audio_sample_rate,
-            speaker::get_input_devices,
+speaker::get_input_devices,
             speaker::get_output_devices,
+            vision::ocr_extract_text,
+            vision::analyze_screen_with_vision,
+            vision::detect_screen_share,
+            vision::set_auto_hide_on_share,
+            vision::get_screen_share_status,
+            vision::start_screen_share_monitoring,
+            vision::quick_analyze_text,
+            invisibility::apply_invisibility,
+            invisibility::remove_invisibility,
+            invisibility::set_click_through,
+            invisibility::set_window_cloak,
+            invisibility::get_hardware_info,
+            invisibility::check_airllm_available,
+            invisibility::start_airllm_server,
         ])
         .setup(|app| {
             // Setup main window positioning
@@ -150,13 +172,7 @@ pub fn run() {
 
                             let action_id = {
                                 let state = app.state::<shortcuts::RegisteredShortcuts>();
-                                let registered = match state.shortcuts.lock() {
-                                    Ok(guard) => guard,
-                                    Err(poisoned) => {
-                                        eprintln!("Mutex poisoned in handler, recovering...");
-                                        poisoned.into_inner()
-                                    }
-                                };
+                                let registered = utils::safe_lock(&state.shortcuts);
 
                                 registered.iter().find_map(|(action_id, shortcut_str)| {
                                     if let Ok(s) = shortcut_str.parse::<Shortcut>() {
@@ -213,9 +229,21 @@ pub fn run() {
 #[cfg(target_os = "macos")]
 #[allow(deprecated, unexpected_cfgs)]
 fn init(app_handle: &AppHandle) {
-    let window: WebviewWindow = app_handle.get_webview_window("main").unwrap();
+    let window: WebviewWindow = match app_handle.get_webview_window("main") {
+        Some(w) => w,
+        None => {
+            tracing::error!("Failed to get main window for macOS panel initialization");
+            return;
+        }
+    };
 
-    let panel = window.to_panel().unwrap();
+    let panel = match window.to_panel() {
+        Ok(p) => p,
+        Err(e) => {
+            tracing::error!("Failed to convert window to panel: {}", e);
+            return;
+        }
+    };
 
     let delegate = panel_delegate!(MyPanelDelegate {
         window_did_become_key,

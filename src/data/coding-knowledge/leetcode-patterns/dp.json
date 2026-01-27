@@ -1,0 +1,28 @@
+{
+  "patterns": [
+    {
+      "name": "0/1 Knapsack",
+      "description": "Classic DP pattern for optimization problems where items can be picked or left.",
+      "template": "dp[i][w] = max(dp[i-1][w], val[i] + dp[i-1][w-wt[i]])",
+      "time_complexity": "O(n*W)",
+      "space_complexity": "O(W)",
+      "problems": [
+        "Partition Equal Subset Sum",
+        "Target Sum",
+        "Coin Change 2"
+      ]
+    },
+    {
+      "name": "Longest Common Subsequence",
+      "description": "Finding the longest subsequence present in two sequences.",
+      "template": "if (s1[i] == s2[j]) dp[i][j] = 1 + dp[i-1][j-1]; else dp[i][j] = max(dp[i-1][j], dp[i][j-1]);",
+      "time_complexity": "O(n*m)",
+      "space_complexity": "O(n*m)",
+      "problems": [
+        "Longest Common Subsequence",
+        "Edit Distance",
+        "Distinct Subsequences"
+      ]
+    }
+  ]
+}

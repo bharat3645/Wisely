@@ -1,0 +1,40 @@
+{
+  "patterns": [
+    {
+      "name": "Sliding Window",
+      "description": "Used for finding subarrays or substrings that satisfy a condition.",
+      "template": "int left = 0, right = 0; while (right < n) { ... right++; while (condition) { ... left++; } }",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(1)",
+      "problems": [
+        "Longest Substring Without Repeating Characters",
+        "Minimum Size Subarray Sum",
+        "Permutation in String"
+      ]
+    },
+    {
+      "name": "Two Pointers",
+      "description": "Used for sorted arrays or to find pairs.",
+      "template": "int left = 0, right = n - 1; while (left < right) { if (condition) right--; else left++; }",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(1)",
+      "problems": [
+        "Two Sum II",
+        "3Sum",
+        "Container With Most Water"
+      ]
+    },
+    {
+      "name": "Prefix Sum",
+      "description": "Used for range sum queries.",
+      "template": "vector<int> prefix(n + 1, 0); for (int i = 0; i < n; i++) prefix[i + 1] = prefix[i] + nums[i];",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(n)",
+      "problems": [
+        "Range Sum Query",
+        "Subarray Sum Equals K",
+        "Product of Array Except Self"
+      ]
+    }
+  ]
+}
