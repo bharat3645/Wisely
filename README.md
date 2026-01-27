@@ -438,6 +438,58 @@ This includes essential packages like WebKitGTK (Linux), system libraries, and o
 - **Rust** (latest stable)
 - **npm** or **yarn**
 
+### Windows Setup
+
+For Windows users, we provide an automated setup script to streamline the installation process:
+
+```powershell
+# Run the automated setup script
+.\scripts\setup-windows.ps1
+```
+
+This script will:
+- Check for required dependencies (Node.js, Rust, Visual Studio Build Tools)
+- Install npm dependencies
+- Create `.env` file from template
+- Provide guidance for missing dependencies
+
+#### Manual Windows Setup
+
+If you prefer manual setup or encounter issues:
+
+1. **Install Visual Studio Build Tools**
+   - Download from: [Visual Studio Downloads](https://visualstudio.microsoft.com/downloads/)
+   - Install "Desktop development with C++" workload
+   - This is required for compiling Rust dependencies
+
+2. **Install Rust**
+   - Download from: [https://rustup.rs/](https://rustup.rs/)
+   - Follow the installation wizard
+   - Restart your terminal after installation
+
+3. **Install Node.js**
+   - Download from: [https://nodejs.org/](https://nodejs.org/)
+   - Choose the LTS version (v18 or higher)
+
+4. **Configure Environment**
+   - Use the provided `start-tauri.ps1` script for automatic environment configuration
+   - Or manually add Rust to your PATH
+
+#### Windows Troubleshooting
+
+**Build Errors:**
+- Ensure Visual Studio Build Tools are installed with C++ workload
+- Try switching between MSVC and GNU toolchains: `rustup default stable-msvc` or `rustup default stable-gnu`
+- Check that Windows SDK is installed
+
+**Path Issues:**
+- Run `start-tauri.ps1` which automatically configures paths
+- Manually add `%USERPROFILE%\.cargo\bin` to PATH if needed
+
+**Permission Errors:**
+- Run PowerShell as Administrator
+- Enable script execution: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
+
 ### Quick Start
 
 ```bash
@@ -451,6 +503,54 @@ npm install
 # Start development server
 npm run tauri dev
 ```
+
+### Environment Variables
+
+Pluely requires certain environment variables to be set for building from source. These variables are used for API communication, license validation, and optional analytics.
+
+#### Required Variables
+
+Create a `.env` file in the project root (copy from `.env.example`):
+
+```bash
+cp .env.example .env
+```
+
+Then configure the following required variables:
+
+- **`APP_ENDPOINT`** - Backend API endpoint for license and API management
+  - Example: `https://api.pluely.com`
+  - Required for: License validation, API configuration, user activity tracking
+  
+- **`API_ACCESS_KEY`** - Authentication key for backend services
+  - Contact: [support@pluely.com](mailto:support@pluely.com) to obtain your access key
+  - Required for: Secure API communication, license verification
+
+#### Optional Variables
+
+- **`POSTHOG_API_KEY`** - PostHog API key for anonymous usage analytics
+  - Optional: Leave empty to disable analytics
+  - Get your key from: [https://posthog.com/](https://posthog.com/)
+
+#### Development Mode
+
+For local development without a license, you can set:
+
+```bash
+SKIP_LICENSE_CHECK=true
+DEV_MODE=true
+```
+
+> **⚠️ Security Note**: Never commit your `.env` file to version control. It's already included in `.gitignore`.
+
+#### Obtaining API Keys
+
+If you're building Pluely from source and need API keys:
+
+1. **For Contributors**: Contact [support@pluely.com](mailto:support@pluely.com) with your GitHub username
+2. **For Self-Hosting**: You can run Pluely without the backend by setting `SKIP_LICENSE_CHECK=true` (some features may be limited)
+3. **For Enterprise**: Contact [support@pluely.com](mailto:support@pluely.com) for enterprise API access
+
 
 ### Build for Production
 
