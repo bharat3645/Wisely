@@ -1,4 +1,4 @@
-import { AudioSelection } from "./components";
+﻿import { AudioSelection } from "./components";
 import { PageLayout } from "@/layouts";
 import { getPlatform } from "@/lib";
 
@@ -50,7 +50,7 @@ const Audio = () => {
         </p>
         <p className="text-amber-600/80">
           <strong>Note:</strong> If the selected device fails or is unavailable,
-          Pluely will automatically fall back to your system's default audio
+          Wisely will automatically fall back to your system's default audio
           devices.
         </p>
       </div>

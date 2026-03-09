@@ -1,11 +1,11 @@
-# 🚀 PLUELY COMPLETE FEATURE PARITY ROADMAP
+﻿# 🚀 WISELY COMPLETE FEATURE PARITY ROADMAP
 ## Building the Ultimate Local Anonymous Interview Assistant
 
 ---
 
 ## 📊 CURRENT STATE ANALYSIS
 
-### ✅ WHAT PLUELY ALREADY HAS (60% of Cluely)
+### ✅ WHAT WISELY ALREADY HAS (60% of Cluely)
 
 #### Core AI Capabilities:
 - ✅ Real-time AI responses (streaming)
@@ -561,7 +561,7 @@ system-design/
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    PLUELY COMPLETE SYSTEM                   │
+│                    WISELY COMPLETE SYSTEM                   │
 └─────────────────────────────────────────────────────────────┘
 
 ┌──────────────┐  ┌──────────────┐  ┌──────────────┐

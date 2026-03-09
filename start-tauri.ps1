@@ -1,8 +1,8 @@
-# Pluely Tauri Development Launcher for Windows
+﻿# Wisely Tauri Development Launcher for Windows
 # This script configures the environment and starts the Tauri development server
 
 Write-Host "==================================================" -ForegroundColor Cyan
-Write-Host "  Pluely - Tauri Development Server" -ForegroundColor Cyan
+Write-Host "  Wisely - Tauri Development Server" -ForegroundColor Cyan
 Write-Host "==================================================" -ForegroundColor Cyan
 Write-Host ""
 

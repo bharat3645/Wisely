@@ -1,8 +1,8 @@
-# 🚀 PLUELY LOCAL AI SETUP - FREE & INSTANT RESPONSES
+﻿# 🚀 WISELY LOCAL AI SETUP - FREE & INSTANT RESPONSES
 
 ## Perfect for Anonymous Interview Assistant - NO INTERNET REQUIRED!
 
-This guide will set up Pluely to work **100% locally** with **ZERO cost** and **maximum speed**.
+This guide will set up Wisely to work **100% locally** with **ZERO cost** and **maximum speed**.
 
 ---
 
@@ -108,9 +108,9 @@ curl http://localhost:11434/api/tags
 
 ---
 
-## 🔧 STEP 4: CONFIGURE PLUELY
+## 🔧 STEP 4: CONFIGURE WISELY
 
-### 1. Open Pluely
+### 1. Open Wisely
 ### 2. Go to **Settings → Dev Space**
 ### 3. Under **AI Providers**, select **Ollama**
 ### 4. Configure:
@@ -193,7 +193,7 @@ ollama create llama3.2-fast -f modelfile
 
 ### 3. Reduce Context Window (faster):
 ```bash
-# In Pluely, set:
+# In Wisely, set:
 Max Tokens: 512 (vs 2048)
 Context Length: 2048 (vs 4096)
 ```
@@ -219,8 +219,8 @@ curl http://localhost:11434/v1/chat/completions \
   }'
 ```
 
-### 2. Test in Pluely:
-- Open Pluely
+### 2. Test in Wisely:
+- Open Wisely
 - Type: "What is 2+2?"
 - Should respond in **under 100ms**
 
@@ -266,7 +266,7 @@ ollama serve
 ```bash
 # Switch to faster model
 ollama pull llama3.2:3b
-# Select in Pluely settings
+# Select in Wisely settings
 ```
 
 ### Out of memory:
@@ -321,7 +321,7 @@ ollama pull deepseek-coder:6.7b
 ollama pull llava:7b
 ```
 
-### In Pluely:
+### In Wisely:
 - Create multiple custom providers
 - Name them: "Fast", "Code", "Vision"
 - Switch based on question type
@@ -334,7 +334,7 @@ Before your interview:
 
 - [ ] Ollama installed and running
 - [ ] Model downloaded (llama3.2:3b)
-- [ ] Pluely configured to use Ollama
+- [ ] Wisely configured to use Ollama
 - [ ] Test response: Under 100ms
 - [ ] Window set to "Always On Top"
 - [ ] Practiced hide shortcut (Ctrl+\\)
@@ -387,7 +387,7 @@ You now have:
 ## 📞 NEED HELP?
 
 - Ollama Docs: https://ollama.com/docs
-- Pluely Discord: [Coming soon]
-- GitHub Issues: https://github.com/iamsrikanthnani/pluely/issues
+- Wisely Discord: [Coming soon]
+- GitHub Issues: https://github.com/iamsrikanthnani/wisely/issues
 
 **Good luck with your interview! 🚀**

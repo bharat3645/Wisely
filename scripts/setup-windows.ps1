@@ -1,5 +1,5 @@
-# Pluely Windows Setup Script
-# This script automates the setup process for Pluely on Windows
+﻿# Wisely Windows Setup Script
+# This script automates the setup process for Wisely on Windows
 
 param(
     [switch]$SkipRust,
@@ -8,7 +8,7 @@ param(
 )
 
 if ($Help) {
-    Write-Host "Pluely Windows Setup Script" -ForegroundColor Cyan
+    Write-Host "Wisely Windows Setup Script" -ForegroundColor Cyan
     Write-Host ""
     Write-Host "Usage: .\scripts\setup-windows.ps1 [options]" -ForegroundColor Yellow
     Write-Host ""
@@ -21,7 +21,7 @@ if ($Help) {
 }
 
 Write-Host "==================================================" -ForegroundColor Cyan
-Write-Host "  Pluely - Windows Setup Script" -ForegroundColor Cyan
+Write-Host "  Wisely - Windows Setup Script" -ForegroundColor Cyan
 Write-Host "==================================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -169,5 +169,5 @@ Write-Host "  2. Run: .\start-tauri.ps1" -ForegroundColor Gray
 Write-Host "  3. Or run: npm run tauri dev" -ForegroundColor Gray
 Write-Host ""
 Write-Host "For more information, see:" -ForegroundColor Yellow
-Write-Host "  https://github.com/iamsrikanthnani/pluely" -ForegroundColor Gray
+Write-Host "  https://github.com/iamsrikanthnani/wisely" -ForegroundColor Gray
 Write-Host ""

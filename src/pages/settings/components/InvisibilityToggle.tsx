@@ -1,10 +1,10 @@
-import { Switch, Label, Header } from "@/components";
+﻿import { Switch, Label, Header } from "@/components";
 import { useState, useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { safeLocalStorage } from "@/lib";
 
-const STORAGE_KEY_INVISIBILITY = "pluely_invisibility_enabled";
-const STORAGE_KEY_AUTO_HIDE = "pluely_auto_hide_on_share";
+const STORAGE_KEY_INVISIBILITY = "wisely_invisibility_enabled";
+const STORAGE_KEY_AUTO_HIDE = "wisely_auto_hide_on_share";
 
 interface InvisibilityToggleProps {
   className?: string;

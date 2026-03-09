@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
-AirLLM Server for Pluely
+AirLLM Server for Wisely
 Run 70B models on 4GB VRAM using layer-by-layer inference
 
 Usage:
@@ -146,7 +146,7 @@ def info():
     })
 
 def main():
-    parser = argparse.ArgumentParser(description="AirLLM Server for Pluely")
+    parser = argparse.ArgumentParser(description="AirLLM Server for Wisely")
     parser.add_argument("--model", type=str, default="meta-llama/Llama-2-7b-hf",
                        help="HuggingFace model ID")
     parser.add_argument("--compression", type=str, default="4bit",

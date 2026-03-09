@@ -1,10 +1,10 @@
-#!/bin/bash
-# Pluely Local AI Quick Setup Script
+﻿#!/bin/bash
+# Wisely Local AI Quick Setup Script
 # Installs Ollama and downloads optimal model for interviews
 
 set -e
 
-echo "🚀 Pluely Local AI Setup"
+echo "🚀 Wisely Local AI Setup"
 echo "========================"
 echo ""
 
@@ -52,7 +52,7 @@ echo "✅ Setup complete!"
 echo ""
 echo "📋 Next steps:"
 echo "1. Start Ollama: ollama serve"
-echo "2. Open Pluely"
+echo "2. Open Wisely"
 echo "3. Go to Settings → Dev Space"
 echo "4. Select provider: Ollama"
 echo "5. Set model: llama3.2:3b"

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+﻿import { useCallback, useEffect, useState } from "react";
 import {
   createSystemPrompt,
   getAllSystemPrompts,
@@ -174,8 +174,8 @@ export const useSystemPrompts = () => {
           STORAGE_KEYS.SELECTED_SYSTEM_PROMPT_ID,
           promptId.toString()
         );
-        // Clear any selected Pluely prompt when user selects their own prompt
-        safeLocalStorage.removeItem("selected_pluely_prompt");
+        // Clear any selected Wisely prompt when user selects their own prompt
+        safeLocalStorage.removeItem("selected_wisely_prompt");
       }
     },
     [prompts, setSystemPrompt]

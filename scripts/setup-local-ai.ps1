@@ -1,7 +1,7 @@
-# Pluely Local AI Setup - Windows
+﻿# Wisely Local AI Setup - Windows
 # PowerShell script to set up Ollama for local AI
 
-Write-Host "🚀 Pluely Local AI Setup for Windows" -ForegroundColor Green
+Write-Host "🚀 Wisely Local AI Setup for Windows" -ForegroundColor Green
 Write-Host "=====================================" -ForegroundColor Green
 Write-Host ""
 
@@ -49,7 +49,7 @@ Write-Host "✅ Setup complete!" -ForegroundColor Green
 Write-Host ""
 Write-Host "📋 Next steps:" -ForegroundColor Yellow
 Write-Host "1. Ollama should auto-start (check system tray)"
-Write-Host "2. Open Pluely"
+Write-Host "2. Open Wisely"
 Write-Host "3. Go to Settings → Dev Space"
 Write-Host "4. Select provider: Ollama"
 Write-Host "5. Set model: llama3.2:3b"

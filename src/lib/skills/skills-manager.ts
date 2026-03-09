@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Skills System (ClawdBot/Moltbot-inspired)
  * Extensible skill architecture for AI assistant capabilities
  * 
@@ -71,7 +71,7 @@ const leetcodePatternSkill: Skill = {
   name: "LeetCode Pattern Detector",
   description: "Detects coding patterns and suggests optimal approaches",
   version: "1.0.0",
-  author: "Pluely",
+  author: "Wisely",
   priority: 10,
   enabled: true,
   triggers: [
@@ -168,7 +168,7 @@ const systemDesignSkill: Skill = {
   name: "System Design Helper",
   description: "Provides system design patterns and architecture guidance",
   version: "1.0.0",
-  author: "Pluely",
+  author: "Wisely",
   priority: 9,
   enabled: true,
   triggers: [
@@ -225,7 +225,7 @@ const behavioralInterviewSkill: Skill = {
   name: "Behavioral Interview Coach",
   description: "Helps structure behavioral interview responses using STAR method",
   version: "1.0.0",
-  author: "Pluely",
+  author: "Wisely",
   priority: 8,
   enabled: true,
   triggers: [
@@ -272,7 +272,7 @@ const codeDebugSkill: Skill = {
   name: "Code Debugger",
   description: "Analyzes code for common bugs and issues",
   version: "1.0.0",
-  author: "Pluely",
+  author: "Wisely",
   priority: 7,
   enabled: true,
   triggers: [
@@ -309,7 +309,7 @@ const quickFactSkill: Skill = {
   name: "Quick Facts",
   description: "Provides instant answers to common technical questions",
   version: "1.0.0",
-  author: "Pluely",
+  author: "Wisely",
   priority: 5,
   enabled: true,
   triggers: [

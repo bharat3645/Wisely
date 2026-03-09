@@ -1,4 +1,4 @@
-import {
+﻿import {
   Input,
   Card,
   CardDescription,
@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import { DeleteSystemPrompt } from "./Delete";
 import { CreateEditDialog } from "./CreateEditDialog";
-import { PluelyPrompts } from "./PluelyPrompts";
+import { WiselyPrompts } from "./WiselyPrompts";
 import { useState } from "react";
 import { PageLayout } from "@/layouts";
 
@@ -294,8 +294,8 @@ const SystemPrompts = () => {
         onDelete={handleDeleteConfirm}
       />
 
-      {/* Pluely Default Prompts */}
-      <PluelyPrompts />
+      {/* Wisely Default Prompts */}
+      <WiselyPrompts />
     </PageLayout>
   );
 };

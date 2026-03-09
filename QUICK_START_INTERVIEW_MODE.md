@@ -1,4 +1,4 @@
-# 🚀 QUICK START: Transform Pluely into Complete FAANG Interview Assistant
+﻿# 🚀 QUICK START: Transform Wisely into Complete FAANG Interview Assistant
 
 ## Get 90% of functionality working in 1 HOUR
 
@@ -22,9 +22,9 @@ ollama pull llava:7b             # Vision (100-200ms) - Screen reading
 ollama pull qwen2.5:7b           # Balanced quality
 ```
 
-### Step 2: Configure Pluely
+### Step 2: Configure Wisely
 ```
-1. Open Pluely
+1. Open Wisely
 2. Settings → Dev Space → AI Providers
 3. Select: Ollama
 4. Model: deepseek-coder:6.7b
@@ -73,7 +73,7 @@ RESPONSE FORMAT:
 Be like a senior engineer giving quick, actionable advice.
 ```
 
-**Save this in Pluely:**
+**Save this in Wisely:**
 ```
 1. Settings → System Prompts
 2. Create New
@@ -108,7 +108,7 @@ ollama run llava:7b
 ollama run llava:7b "Describe what you see in this code"
 ```
 
-### In Pluely:
+### In Wisely:
 ```
 1. Use screenshot shortcut (Ctrl+Shift+S)
 2. Select code on screen
@@ -134,7 +134,7 @@ ollama run llava:7b "Describe what you see in this code"
 ollama list | grep whisper
 
 # If not, use cloud STT temporarily
-# Pluely Settings → STT Provider → OpenAI Whisper
+# Wisely Settings → STT Provider → OpenAI Whisper
 # (Requires API key but works for now)
 ```
 
@@ -156,16 +156,16 @@ ollama list | grep whisper
 **When interviewer says:**
 ```
 "Can you solve this problem?" 
-→ Pluely: Screenshot → Detect problem → Suggest approach
+→ Wisely: Screenshot → Detect problem → Suggest approach
 
 "What's the time complexity?"
-→ Pluely: Analyze code → Calculate → Display answer
+→ Wisely: Analyze code → Calculate → Display answer
 
 "Can you optimize this?"
-→ Pluely: Find bottleneck → Suggest improvement
+→ Wisely: Find bottleneck → Suggest improvement
 
 "Explain your approach"
-→ Pluely: Generate clear explanation
+→ Wisely: Generate clear explanation
 ```
 
 ---
@@ -174,7 +174,7 @@ ollama list | grep whisper
 
 ### Create Quick Reference
 
-**File:** `coding-patterns.md` (save in Pluely directory)
+**File:** `coding-patterns.md` (save in Wisely directory)
 ```markdown
 # LeetCode Patterns Quick Reference
 
@@ -206,7 +206,7 @@ ollama list | grep whisper
 
 **Attach to context:**
 ```
-In Pluely: Settings → Attach File → coding-patterns.md
+In Wisely: Settings → Attach File → coding-patterns.md
 Now AI has instant access to all patterns!
 ```
 
@@ -265,7 +265,7 @@ Behavioral: STAR method examples ready
 ollama run deepseek-coder:6.7b "warm up"
 ollama run llava:7b "ready"
 
-# 2. Test Pluely
+# 2. Test Wisely
 # - Screenshot works?
 # - AI responds fast?
 # - Window invisible?
@@ -318,7 +318,7 @@ Interviewer: "Find two numbers that sum to target"
 
 You:
 1. Screenshot problem
-2. Pluely: "Hash map pattern, O(n)"
+2. Wisely: "Hash map pattern, O(n)"
 3. Say: "I'll use a hash map for O(n) solution"
 4. Code while AI validates approach
 5. Test with edge cases AI suggested
@@ -330,9 +330,9 @@ Interviewer: "Design Instagram"
 
 You:
 1. Ask: "Key requirements?"
-2. Pluely shows: "Photo upload, feed, followers"
+2. Wisely shows: "Photo upload, feed, followers"
 3. Draw: User service, Photo service, CDN
-4. Pluely validates: "Add caching layer"
+4. Wisely validates: "Add caching layer"
 5. You: "We should add Redis for caching"
 ```
 
@@ -342,7 +342,7 @@ Interviewer: "Your code has a bug"
 
 You:
 1. Screenshot buggy code
-2. Pluely: "Array index out of bounds at line 23"
+2. Wisely: "Array index out of bounds at line 23"
 3. You: "Ah, I need to check bounds here"
 4. Fix it
 ```
@@ -362,7 +362,7 @@ ollama run deepseek-coder:6.7b
 
 **2. Reduce response time:**
 ```
-Pluely Settings:
+Wisely Settings:
 - Max tokens: 256 (vs 2048)
 - Temperature: 0.1 (vs 0.7)
 - Top-p: 0.9 (vs 1.0)
@@ -407,7 +407,7 @@ Question type → Model selection:
 ```bash
 # Use faster model
 ollama pull llama3.2:3b
-# Switch in Pluely
+# Switch in Wisely
 ```
 
 **"Can't read screen"**

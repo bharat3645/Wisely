@@ -1,9 +1,9 @@
-import Database from "@tauri-apps/plugin-sql";
+﻿import Database from "@tauri-apps/plugin-sql";
 
 /**
  * Database configuration
  */
-export const DB_NAME = "sqlite:pluely.db";
+export const DB_NAME = "sqlite:wisely.db";
 
 let dbInstance: Database | null = null;
 
