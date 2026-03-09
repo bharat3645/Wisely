@@ -1,5 +1,4 @@
 import { universalAI } from "@/lib/providers/universal-ai-provider";
-import { invoke } from "@tauri-apps/api/core";
 
 export interface ConversationSignal {
   isAskedQuestion: boolean;
@@ -29,11 +28,11 @@ export class ConversationIntelligence {
     audioTranscript: string,
     screenContext: string,
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    conversationHistory: any[] 
+    _conversationHistory: any[] 
   ): Promise<ConversationAnalysis> {
     
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const _ignore = invoke; // Keep invoke import for future use if needed
+    // const _ignore = invoke; // Keep invoke import for future use if needed
 
     const signals = {
       isAskedQuestion: this.detectQuestion(audioTranscript),

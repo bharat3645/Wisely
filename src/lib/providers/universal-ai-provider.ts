@@ -347,6 +347,7 @@ export class UniversalAIProvider {
     maxTokens?: number;
     temperature?: number;
     stream?: boolean;
+    image?: string; // Base64 image data
   } = {}): Promise<string> {
     if (!this.state.activeProvider) {
       await this.initialize();
@@ -371,21 +372,30 @@ export class UniversalAIProvider {
   private async completeWithOllama(prompt: string, options: {
     maxTokens?: number;
     temperature?: number;
+    image?: string;
   }): Promise<string> {
     const provider = this.state.activeProvider!;
     
+    // Prepare body
+    const body: any = {
+      model: provider.model,
+      prompt,
+      stream: false,
+      options: {
+        num_predict: options.maxTokens || 500,
+        temperature: options.temperature || 0.7
+      }
+    };
+
+    // Add image if provided
+    if (options.image) {
+      body.images = [options.image];
+    }
+
     const response = await tauriFetch(`${provider.endpoint}/api/generate`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: provider.model,
-        prompt,
-        stream: false,
-        options: {
-          num_predict: options.maxTokens || 500,
-          temperature: options.temperature || 0.7
-        }
-      })
+      body: JSON.stringify(body)
     });
 
     const data = await response.json() as { response: string };
@@ -435,14 +445,19 @@ export class UniversalAIProvider {
   private async completeWithAPI(prompt: string, options: {
     maxTokens?: number;
     temperature?: number;
+    image?: string;
   }): Promise<string> {
-    // Use the existing Pluely API system
-    const response = await invoke<string>("chat_stream_response", {
-      message: prompt,
+    // Only pass image if supported by the provider logic in the backend command or modify the prompt
+    // For now, if image is present, we might need a different command or handle it in prompt
+    // But since the backend `chat_stream_response` might not support images directly yet in this codebase's version of it:
+    
+    // TODO: Ideally we update `chat_stream_response` to accept images too.
+    // For now, we'll append a note if image is missing, or just pass text.
+    
+    return invoke<string>("chat_stream_response", {
+      message: prompt, // If specific image support is needed for API, we need to update the Rust command signature
       maxTokens: options.maxTokens || 500
     });
-    
-    return response;
   }
 
   /**

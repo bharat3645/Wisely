@@ -8,11 +8,12 @@ mod screen_share_detector;
 mod shortcuts;
 mod utils;
 mod vision;
-mod window;
 mod whisper;
+mod window;
 use std::sync::{Arc, Mutex};
 
-use tauri::{AppHandle, Manager, WebviewWindow};
+use tauri::Manager;
+
 use tauri_plugin_posthog::{init as posthog_init, PostHogConfig, PostHogOptions};
 use tokio::task::JoinHandle;
 mod speaker;
@@ -45,7 +46,7 @@ pub fn run() {
                 .add_migrations("sqlite:pluely.db", db::migrations())
                 .build(),
         )
-.manage(AudioState::default())
+        .manage(AudioState::default())
         .manage(CaptureState::default())
         .manage(vision::ScreenShareState::default())
         .manage(shortcuts::WindowVisibility {
@@ -113,7 +114,6 @@ pub fn run() {
             api::get_activity,
             whisper::transcribe_audio_local,
             speaker::start_system_audio_capture,
-
             speaker::stop_system_audio_capture,
             speaker::manual_stop_continuous,
             speaker::check_system_audio_access,
@@ -122,10 +122,9 @@ pub fn run() {
             speaker::update_vad_config,
             speaker::get_capture_status,
             speaker::get_audio_sample_rate,
-speaker::get_input_devices,
+            speaker::get_input_devices,
             speaker::get_output_devices,
-            vision::ocr_extract_text,
-            vision::analyze_screen_with_vision,
+            // vision mocks removed
             vision::detect_screen_share,
             vision::set_auto_hide_on_share,
             vision::get_screen_share_status,

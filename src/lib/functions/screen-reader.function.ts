@@ -3,8 +3,10 @@
  * Continuous screen monitoring for interview assistance
  */
 
-import { invoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
+import Tesseract from "tesseract.js";
+import { universalAI } from "../providers/universal-ai-provider";
+
 
 // Configuration
 export const SCREEN_READER_CONFIG = {
@@ -194,16 +196,23 @@ export class ScreenReader {
   }
 
   /**
-   * Extract text using OCR (Tesseract.js or native)
+   * Extract text using OCR (Tesseract.js)
    */
   private async extractTextWithOCR(imageBase64: string): Promise<string> {
     try {
-      // Use Tauri command for native OCR
-      const text = await invoke<string>("ocr_extract_text", { imageBase64 });
-      return text;
-    } catch {
-      // Fallback: Return empty if OCR not available
-      console.warn("[ScreenReader] OCR not available, using vision-only mode");
+      // Use Tesseract.js for frontend OCR
+      const { data: { text } } = await Tesseract.recognize(
+        `data:image/png;base64,${imageBase64}`,
+        'eng',
+        {
+          logger: _m => { }, // Disable logging for cleaner output
+          errorHandler: err => console.error("[ScreenReader] Tesseract error:", err)
+        }
+      );
+
+      return text.trim();
+    } catch (error) {
+      console.warn("[ScreenReader] OCR failed:", error);
       return "";
     }
   }
@@ -227,13 +236,14 @@ export class ScreenReader {
 Be concise and structured in your response.`;
 
       // This will use the configured AI provider
-      const response = await invoke<string>("analyze_screen_with_vision", {
-        imageBase64,
-        prompt,
+      const analysis = await universalAI.complete(prompt, {
+        maxTokens: 500,
+        temperature: 0.2,
+        image: imageBase64
       });
 
       // Parse the response
-      return this.parseVisionResponse(response);
+      return this.parseVisionResponse(analysis);
     } catch (error) {
       console.error("[ScreenReader] Vision analysis failed:", error);
       return { context: "", codeBlocks: [], diagrams: [] };

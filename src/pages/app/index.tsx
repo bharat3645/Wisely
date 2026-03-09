@@ -5,7 +5,7 @@ import {
   AudioVisualizer,
   StatusIndicator,
 } from "./components";
-import { useApp } from "@/hooks";
+import { useApp, useStealthMode } from "@/hooks";
 import { useApp as useAppContext } from "@/contexts";
 import { SparklesIcon } from "lucide-react";
 import { invoke } from "@tauri-apps/api/core";
@@ -15,6 +15,9 @@ import { getPlatform } from "@/lib";
 
 const App = () => {
   const { isHidden, systemAudio } = useApp();
+  // Enable stealth mode monitoring
+  useStealthMode();
+  
   const { customizable } = useAppContext();
   const platform = getPlatform();
 

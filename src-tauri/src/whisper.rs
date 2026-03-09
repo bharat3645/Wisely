@@ -68,17 +68,16 @@ pub async fn transcribe_audio_local<R: Runtime>(
         .full(params, &samples)
         .map_err(|e| format!("Failed to run whisper inference: {}", e))?;
 
-    let num_segments = state
-        .full_n_segments()
-        .map_err(|e| format!("Failed to get segments: {}", e))?;
+    let num_segments = state.full_n_segments();
     let mut text = String::new();
 
     for i in 0..num_segments {
-        let segment = state
-            .full_get_segment_text(i)
-            .map_err(|e| format!("Failed to get segment text: {}", e))?;
-        text.push_str(&segment);
-        text.push(' ');
+        if let Some(segment) = state.get_segment(i) {
+            if let Ok(s) = segment.to_str_lossy() {
+                text.push_str(&s);
+                text.push(' ');
+            }
+        }
     }
 
     Ok(TranscriptionResult {
@@ -93,7 +92,7 @@ fn decode_wav_to_samples(wav_data: &[u8]) -> Result<Vec<f32>, String> {
         .map_err(|e| format!("Invalid WAV data: {}", e))?;
 
     let spec = reader.spec();
-    
+
     // Validate spec (Whisper expects 16kHz)
     // if spec.sample_rate != 16000 {
     //    return Err(format!("Invalid sample rate: {}. Whisper requires 16000Hz.", spec.sample_rate));
@@ -112,9 +111,9 @@ fn decode_wav_to_samples(wav_data: &[u8]) -> Result<Vec<f32>, String> {
             samples.push(s);
         }
     } else {
-         return Err("Unsupported WAV sample format".to_string());
+        return Err("Unsupported WAV sample format".to_string());
     }
-    
+
     // Resample if necessary? For now assuming input is correct or close enough.
     // If input is not 16k, this will result in wrong speed/pitch, but won't crash.
     // A proper implementation would include a resampler.

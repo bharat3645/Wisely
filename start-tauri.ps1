@@ -48,7 +48,7 @@ if ($missingDeps.Count -gt 0) {
     exit 1
 }
 
-Write-Host "✓ All required dependencies found" -ForegroundColor Green
+Write-Host "[OK] All required dependencies found" -ForegroundColor Green
 Write-Host ""
 
 # Configure environment paths
@@ -61,10 +61,10 @@ $env:Path = [System.Environment]::GetEnvironmentVariable("Path", "Machine") + ";
 $mingwPath = "$env:USERPROFILE\.rustup\toolchains\stable-x86_64-pc-windows-gnu\lib\rustlib\x86_64-pc-windows-gnu\bin\self-contained"
 if (Test-Path $mingwPath) {
     $env:Path += ";$mingwPath"
-    Write-Host "✓ MinGW tools path added: $mingwPath" -ForegroundColor Green
+    Write-Host "[OK] MinGW tools path added: $mingwPath" -ForegroundColor Green
 }
 else {
-    Write-Host "⚠ MinGW tools not found at: $mingwPath" -ForegroundColor Yellow
+    Write-Host "[WARN] MinGW tools not found at: $mingwPath" -ForegroundColor Yellow
     Write-Host "  This is normal if you're using MSVC toolchain" -ForegroundColor Gray
 }
 
@@ -72,11 +72,11 @@ Write-Host ""
 
 # Check for .env file
 if (-not (Test-Path ".env")) {
-    Write-Host "⚠ No .env file found" -ForegroundColor Yellow
+    Write-Host "[WARN] No .env file found" -ForegroundColor Yellow
     Write-Host "  Creating from .env.example..." -ForegroundColor Gray
     if (Test-Path ".env.example") {
         Copy-Item ".env.example" ".env"
-        Write-Host "✓ Created .env file" -ForegroundColor Green
+        Write-Host "[OK] Created .env file" -ForegroundColor Green
         Write-Host ""
         Write-Host "IMPORTANT: Please edit .env and configure your environment variables" -ForegroundColor Yellow
         Write-Host "Or set SKIP_LICENSE_CHECK=true for development without license" -ForegroundColor Gray
