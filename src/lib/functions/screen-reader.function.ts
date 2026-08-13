@@ -3,6 +3,7 @@
  * Continuous screen monitoring for interview assistance
  */
 
+import { invoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
 import Tesseract from "tesseract.js";
 import { universalAI } from "../providers/universal-ai-provider";
