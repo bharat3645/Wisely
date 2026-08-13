@@ -1,27 +1,22 @@
 ﻿# Wisely 🚀
 
-<a href="https://wisely.com/">
+<a href="https://github.com/bharat3645/wisely">
   <img src="/images/app-image.png" alt="wisely banner" width="100%" />
 </a>
 
 ---
 
-[![Open Source](https://img.shields.io/badge/Open%20Source-❤️-blue)](https://github.com/iamsrikanthnani/wisely)
+[![Open Source](https://img.shields.io/badge/Open%20Source-❤️-blue)](https://github.com/bharat3645/wisely)
 [![Tauri](https://img.shields.io/badge/Built%20with-Tauri-orange)](https://tauri.app/)
 [![React](https://img.shields.io/badge/Frontend-React%20%2B%20TypeScript-blue)](https://reactjs.org/)
 [![License](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](LICENSE)
+[![Fork](https://img.shields.io/badge/Fork%20of-iamsrikanthnani%2Fwisely-lightgrey?logo=github)](#credits--upstream-project)
 
-### 💝 **Support the Project & Connect**
-
-[![Buy Me a Coffee](https://img.shields.io/badge/☕%20Buy%20Me%20a%20Coffee-Support%20Project-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/srikanthnani) &nbsp; [![Hire Me](https://img.shields.io/badge/💼%20Hire%20Me-Let's%20Connect-6366f1?style=for-the-badge&logo=gmail&logoColor=white)](mailto:srikanthnani1202@gmail.com?subject=Hiring%20Inquiry%20-%20Let's%20Connect&body=Hi%20Srikanth,%0D%0A%0D%0AI%20discovered%20your%20project%20Wisely%20I'm%20reaching%20out%20to%20discuss%20potential%20opportunities.%0D%0A%0D%0ABest%20regards,%0D%0A[Your%20Name]) &nbsp; [![Join Wisely](https://img.shields.io/badge/🤝%20Join%20Wisely-Let's%20connect-1e88e5?style=for-the-badge)](mailto:support@wisely.com?subject=Joining%20Wisely%20Inquiry&body=%5Badd%20your%20text%20here%5D%0D%0A%0D%0A---%0D%0APlease%20include%20links%20to%20your%20work%20or%20portfolio%2C%20and%20why%20are%20you%20intrested%20to%20join%20wisely.%20%20%0D%0AWe%20are%20primarily%20looking%20for%20marketing%20professionals%2C%20content%20writers%2C%20interns%2C%20and%20creative%20collaborators%20-%20but%20are%20open%20to%20all%20areas%20of%20expertise.%20%20%0D%0AWe%27ll%20be%20in%20touch%20if%20your%20profile%20is%20a%20good%20fit.)
-
-**Socials:**
-[![GitHub](https://img.shields.io/badge/GitHub-iamsrikanthnani-black?style=flat&logo=github)](https://github.com/iamsrikanthnani)
-[![Twitter](https://img.shields.io/badge/Twitter-@truly__sn-1DA1F2?style=flat&logo=twitter)](https://x.com/srikanthnani)
-[![Website](https://img.shields.io/badge/Website-srikanthnani.com-blue?style=flat&logo=globe)](https://www.srikanthnani.com/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-iamsrikanthnani-0077B5?style=flat&logo=linkedin)](https://www.linkedin.com/in/iamsrikanthnani/)
-
-</div>
+> ### 🔀 This is a fork
+>
+> `bharat3645/wisely` is a **fork** of the original Wisely project created by **[Srikanth Nani](https://www.srikanthnani.com/)**, kept under the same GPL-3.0 license. It has no affiliation with, and isn't endorsed by, the upstream author or any `wisely.com` infrastructure — see [Credits & Upstream Project](#credits--upstream-project) for full attribution.
+>
+> What this fork actually adds on top of the original codebase is **[Interview Mode](#what-interview-mode-actually-adds)** — real-time screen reading plus a LeetCode / system-design / company-prep knowledge base for coding interviews.
 
 > **The Open Source Alternative to Cluely** - A lightning-fast, privacy-first AI assistant that works seamlessly during meetings, interviews, and conversations without anyone knowing.
 
@@ -31,13 +26,15 @@ This is the **open source version** of the $15M company [Cluely](https://cluely.
 
 <div align="center">
 
-### 🚀 **Get the Latest Release**
+### 🚧 **No pre-built binaries yet — build from source**
 
-[![Download for macOS](https://img.shields.io/badge/Download%20for-macOS-000000?style=for-the-badge&logo=apple&logoColor=white)](https://wisely.com/download/macos) &nbsp; [![Download for Linux](https://img.shields.io/badge/Download%20for-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://wisely.com/download/linux) &nbsp; [![Download for Windows](https://img.shields.io/badge/Download%20for-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://wisely.com/download/windows)
+This fork doesn't run any download infrastructure — `wisely.com` belongs to the upstream author and this repo has no access to it or equivalent hosting of its own.
 
-[![GitHub Release](https://img.shields.io/github/v/release/iamsrikanthnani/wisely?style=for-the-badge&logo=github&label=Latest%20Version)](https://wisely.com/releases) &nbsp; [![GitHub Downloads](https://img.shields.io/github/downloads/iamsrikanthnani/wisely/total?style=for-the-badge&logo=github&label=Total%20Downloads)](https://wisely.com/downloads)
+[![GitHub Release](https://img.shields.io/github/v/release/bharat3645/wisely?style=for-the-badge&logo=github&label=Latest%20Release)](https://github.com/bharat3645/wisely/releases)
 
-**Available formats:** `.dmg` (macOS) • `.msi` (Windows) • `.exe` (Windows) • `.deb` (Linux) • `.rpm` (Linux) • `.AppImage` (Linux)
+That badge reflects this fork's actual [Releases page](https://github.com/bharat3645/wisely/releases), which is currently empty: the automated `publish` CI workflow is blocked on missing Tauri code-signing secrets that only the repo owner can provision (see [Actions](https://github.com/bharat3645/wisely/actions)). Until that's resolved, build it yourself — see [Installation & Setup](#installation--setup) below.
+
+**Target formats once builds are unblocked:** `.dmg` (macOS) • `.msi` (Windows) • `.exe` (Windows) • `.deb` (Linux) • `.rpm` (Linux) • `.AppImage` (Linux)
 
 </div>
 
@@ -69,6 +66,31 @@ This is the **open source version** of the $15M company [Cluely](https://cluely.
 |  **Startup Time**   |          **<100ms** ⚡          |          Several seconds          |
 |     **Privacy**     | **100% Local with your LLM** 🔒 |       Data sent to servers        |
 |      **Cost**       |    **Free & Open Source** 💝    |    **$15M company pricing** 💸    |
+
+---
+
+## What Interview Mode Actually Adds
+
+This is the one part of the app that isn't in the upstream codebase — a dedicated screen for real-time coding-interview assistance, built as its own page/component (`src/components/InterviewMode`, `src/pages/interview-mode`) and reachable from the sidebar (**Interview Mode**, bottom item) or directly at `/interview-mode`. Open the dashboard with `Cmd+Shift+D` / `Ctrl+Shift+D` to get there.
+
+Concretely, it's three pieces of new code working together:
+
+**1. A screen-reading loop** (`src/lib/functions/screen-reader.function.ts`). While active, it captures the screen every 2 seconds via the same Tauri capture command the rest of the app uses, then does two things with each frame:
+- Runs OCR entirely client-side with [Tesseract.js](https://github.com/naptha/tesseract.js).
+- Separately sends the screenshot to whichever AI provider you've already configured in Dev Space (through the app's existing `universalAI` abstraction), asking it to describe any visible code, questions, or diagrams. There's no bundled/local vision model — quality, cost, and latency depend entirely on the provider you pick (a local Ollama vision model, OpenAI, Anthropic, etc.).
+
+**2. Heuristic question/pattern detection**, also in `screen-reader.function.ts`. The OCR text and the AI's description are run through a set of hand-written regexes that tag matches as `coding` / `system-design` / `behavioral`, guess a difficulty (easy/medium/hard) from keyword hits, and guess a likely algorithm pattern (two pointers, sliding window, BFS/DFS, DP, etc.) the same way. **This part is plain keyword/regex matching in TypeScript, not a trained classifier or an LLM call** — it will miss or mislabel phrasing it doesn't recognize.
+
+**3. A static interview knowledge base** (`src/lib/knowledge/coding-knowledge.ts`), bundled into the app and used to turn a detected pattern into an actual hint card: 13 LeetCode patterns (two pointers, sliding window, binary search, DFS, BFS, DP, backtracking, hash map, heap, trie, union-find, monotonic stack, graph algorithms) each with a description, time/space complexity, a Python template, tips, and example problem numbers; 7 system-design pattern write-ups (load balancing, caching, database design, message queues, microservices, CDN, rate limiting); and interview profiles for 5 companies (Google, Meta, Amazon, Microsoft, Apple) covering focus areas, typical rounds, and behavioral tips.
+
+The `InterviewMode` UI ties these together: a **Start/Stop** toggle that kicks off the screen-reading loop and also asks the Tauri backend to monitor for screen sharing and optionally auto-hide the window when a share is detected; a manual **Capture Now** button for a one-off analysis without continuous polling; a feed of detected questions and generated hint cards; an always-visible pattern quick-reference grid; and clickable company-prep badges.
+
+**Known limitations, stated plainly:**
+- Detection is heuristic (regex/keyword-based), not semantic — treat suggestions as a prompt for your own judgment, not a verified answer.
+- Vision quality/latency is whatever your configured AI provider gives you; there's no local vision model shipped with the app.
+- This is new, actively-developed fork code that hasn't had the scrutiny of the shared upstream codebase — expect rough edges.
+
+The repo also ships [`QUICK_START_INTERVIEW_MODE.md`](QUICK_START_INTERVIEW_MODE.md), a longer walkthrough for setting up local Ollama models and system prompts around this feature. Treat it as a usage/configuration guide rather than API documentation — it's written as a prep playbook, not a spec of what ships by default.
 
 ---
 
@@ -494,7 +516,7 @@ If you prefer manual setup or encounter issues:
 
 ```bash
 # Clone the repository
-git clone https://github.com/iamsrikanthnani/wisely.git
+git clone https://github.com/bharat3645/wisely.git
 cd wisely
 
 # Install dependencies
@@ -508,6 +530,8 @@ npm run tauri dev
 
 Wisely requires certain environment variables to be set for building from source. These variables are used for API communication, license validation, and optional analytics.
 
+> **Note on `APP_ENDPOINT` / `API_ACCESS_KEY`:** these point at a license-validation backend (`api.wisely.com`) that belongs to the upstream author, not this fork. This fork doesn't operate that backend and has no access keys to hand out for it. To build and run this fork, skip straight to **Development Mode** below and set `SKIP_LICENSE_CHECK=true`.
+
 #### Required Variables
 
 Create a `.env` file in the project root (copy from `.env.example`):
@@ -516,15 +540,10 @@ Create a `.env` file in the project root (copy from `.env.example`):
 cp .env.example .env
 ```
 
-Then configure the following required variables:
+The template defines:
 
-- **`APP_ENDPOINT`** - Backend API endpoint for license and API management
-  - Example: `https://api.wisely.com`
-  - Required for: License validation, API configuration, user activity tracking
-  
-- **`API_ACCESS_KEY`** - Authentication key for backend services
-  - Contact: [support@wisely.com](mailto:support@wisely.com) to obtain your access key
-  - Required for: Secure API communication, license verification
+- **`APP_ENDPOINT`** - Backend API endpoint for license and API management (upstream infrastructure this fork doesn't run — see note above)
+- **`API_ACCESS_KEY`** - Authentication key for that backend (this fork cannot issue these)
 
 #### Optional Variables
 
@@ -534,23 +553,16 @@ Then configure the following required variables:
 
 #### Development Mode
 
-For local development without a license, you can set:
+For local development, and to run this fork without upstream's license backend, set:
 
 ```bash
 SKIP_LICENSE_CHECK=true
 DEV_MODE=true
 ```
 
+Some license-gated UI (activation status, premium-tier messaging) will simply reflect "no license" in this mode — the rest of the app, including Interview Mode, doesn't depend on it.
+
 > **⚠️ Security Note**: Never commit your `.env` file to version control. It's already included in `.gitignore`.
-
-#### Obtaining API Keys
-
-If you're building Wisely from source and need API keys:
-
-1. **For Contributors**: Contact [support@wisely.com](mailto:support@wisely.com) with your GitHub username
-2. **For Self-Hosting**: You can run Wisely without the backend by setting `SKIP_LICENSE_CHECK=true` (some features may be limited)
-3. **For Enterprise**: Contact [support@wisely.com](mailto:support@wisely.com) for enterprise API access
-
 
 ### Build for Production
 
@@ -574,18 +586,13 @@ We keep contributions focused so Wisely stays lean and reliable.
 - ✅ We currently accept bug-fix pull requests and improvements to existing functionality.
 - ❌ We are not accepting feature requests, new AI/STT providers, or large UI overhauls via PR.
 
-### Earn a Lifetime Dev Pro License
-
-Want lifetime access to Wisely Dev Pro (a $120 value)? Head to our contribution hub at [wisely.com/contribute](https://wisely.com/contribute) and tackle one of the critical issues listed there. When your pull request closes an eligible GitHub issue, email the PR link to [support@wisely.com](mailto:support@wisely.com) to claim your reward. Only the issues on that page qualify, and the best-quality submission wins when multiple PRs target the same issue.
+This fork doesn't run a paid-license bounty program — that was specific to the upstream project's own infrastructure (`wisely.com/contribute`, `support@wisely.com`), which this repository has no access to or control over.
 
 ### How to Contribute
 
-1. Pick an eligible bug from [wisely.com/contribute](https://wisely.com/contribute) or another open issue that fits the guidelines above.
+1. Check [open issues](https://github.com/bharat3645/wisely/issues) on this repo, or open a new one describing the bug or improvement.
 2. Fork the repository and create a feature branch.
 3. Fix the bug, add tests where applicable, and submit a clear PR description.
-4. Email your PR link to [support@wisely.com](mailto:support@wisely.com) if it resolves a bounty issue.
-
-> 💡 **Like this project?** Consider [buying me a coffee ☕](https://www.buymeacoffee.com/srikanthnani) or [hiring me](mailto:srikanthnani1202@gmail.com?subject=Hiring%20Inquiry%20-%20Wisely%20Developer) for your next project!
 
 ### **Contributing Guidelines**
 
@@ -600,6 +607,16 @@ Want lifetime access to Wisely Dev Pro (a $120 value)? Head to our contribution 
 ## 📄 License
 
 This project is licensed under the **GNU General Public License v3.0** - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## Credits & Upstream Project
+
+`bharat3645/wisely` is a fork of **Wisely**, originally created by **[Srikanth Nani](https://www.srikanthnani.com/)** ([@iamsrikanthnani](https://github.com/iamsrikanthnani)) and released under the GNU GPL-3.0 license — this fork is distributed under that same license, per its terms.
+
+The `iamsrikanthnani/wisely` repository this fork originally branched from is no longer available at that URL; its author has since continued the project under a new name, **Pluely** ([github.com/iamsrikanthnani/pluely](https://github.com/iamsrikanthnani/pluely), [pluely.com](https://pluely.com/)). If you're looking for the original author's actively maintained version, official releases, support channel, or a way to support their work directly, that's the right place — this fork doesn't operate `wisely.com` or any equivalent infrastructure of its own, which is why those links have been removed from this README rather than left pointing at pages this fork doesn't control.
+
+What this fork adds on top of the original codebase is documented above in [What Interview Mode Actually Adds](#what-interview-mode-actually-adds).
 
 ---
 
@@ -619,24 +636,21 @@ This project is licensed under the **GNU General Public License v3.0** - see the
 
 ## 🔗 Links
 
-- **Website**: [wisely.com](https://wisely.com/) (Wisely website)
-- **Website**: [cluely.com](https://cluely.com/) (Original Cluely)
-- **Documentation**: [GitHub Wiki](https://github.com/iamsrikanthnani/wisely/wiki)
-- **Issues**: [GitHub Issues](https://github.com/iamsrikanthnani/wisely/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/iamsrikanthnani/wisely/discussions)
+- **This fork**: [github.com/bharat3645/wisely](https://github.com/bharat3645/wisely)
+- **Issues**: [GitHub Issues](https://github.com/bharat3645/wisely/issues)
+- **Upstream project**: `iamsrikanthnani/wisely` — the repo this was forked from; that URL no longer resolves, as its author has since continued the project as **Pluely**: [github.com/iamsrikanthnani/pluely](https://github.com/iamsrikanthnani/pluely) · [pluely.com](https://pluely.com/) (see [Credits & Upstream Project](#credits--upstream-project))
+- **Cluely** (inspiration for the category): [cluely.com](https://cluely.com/)
 
 ---
 
-### 🌐 **Let's Connect**
+### 🌐 **This Fork**
 
-[![GitHub](https://img.shields.io/badge/GitHub-iamsrikanthnani-black?style=for-the-badge&logo=github)](https://github.com/iamsrikanthnani)&nbsp;
-[![Twitter](https://img.shields.io/badge/Twitter-@truly__sn-black?style=for-the-badge&logo=twitter)](https://x.com/srikanthnani)&nbsp;
-[![Website](https://img.shields.io/badge/Website-srikanthnani.com-black?style=for-the-badge&logo=globe)](https://www.srikanthnani.com/)&nbsp;
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-iamsrikanthnani-black?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/iamsrikanthnani/)&nbsp;
+[![GitHub](https://img.shields.io/badge/GitHub-bharat3645-black?style=for-the-badge&logo=github)](https://github.com/bharat3645)&nbsp;
+[![Repo](https://img.shields.io/badge/Repo-bharat3645%2Fwisely-black?style=for-the-badge&logo=github)](https://github.com/bharat3645/wisely)&nbsp;
 [![License](https://img.shields.io/badge/License-GPL%20v3-black?style=for-the-badge&logo=gnu&logoColor=white)](LICENSE)
 
 ---
 
-**Made with ❤️ by [Srikanth Nani](https://www.srikanthnani.com/)**
+**This fork is maintained by [bharat3645](https://github.com/bharat3645).** The original Wisely was created by **[Srikanth Nani](https://www.srikanthnani.com/)** and is now developed under the name **[Pluely](https://github.com/iamsrikanthnani/pluely)**.
 
 _Experience the power of Cluely, but with complete transparency and control over your data._
